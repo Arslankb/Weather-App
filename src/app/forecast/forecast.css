@@ -1,0 +1,145 @@
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.forecast-card {
+    text-align: center;
+    padding: 25px 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    /* padding: 25px; */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.forecast-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.forecast-day {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.forecast-icon {
+    font-size: 3rem;
+    margin: 15px 0;
+    background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.forecast-temp {
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.2rem;
+}
+
+.temp-high {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.temp-low {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.forecast-condition {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .city-name {
+        font-size: 2rem;
+    }
+
+    .temperature {
+        font-size: 3.5rem;
+    }
+
+    .weather-icon-main {
+        font-size: 5rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .detail-value {
+        font-size: 1.2rem;
+    }
+
+    .forecast-icon {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .glass-card {
+        padding: 20px;
+    }
+
+    .weather-detail-card {
+        padding: 15px;
+    }
+
+    .detail-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+    }
+
+    .forecast-card {
+        padding: 20px 10px;
+    }
+}

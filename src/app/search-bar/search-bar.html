@@ -1,0 +1,150 @@
+<div class="search-section mb-4">
+    <div class="search-card glass-card">
+        <div class="input-group input-group-lg">
+            <span class="input-group-text border-0 bg-transparent">
+                <i class="fas fa-location-dot text-white"></i>
+            </span>
+            <input [(ngModel)]="cityName" (keep.enter)="onSearch()" type="text"
+                class="form-control border-0 bg-transparent text-white search-input"
+                placeholder="Search for a city..." />
+            <button (click)="onSearch()" class="btn btn-search" type="button">
+                <i class="fas fa-magnifying-glass"></i>
+            </button>
+        </div>
+    </div>
+</div>
+<div class="row g-4" *ngIf="weatherData">
+    <div class="col-lg-8">
+        <div class="current-weather glass-card h-100 animate-fade-in">
+            <div class="d-flex justify-content-between align-items-start mb-4">
+                <div>
+                    <h2 class="city-name mb-1">{{weatherData.name}}</h2>
+                    <p class="text-white-50 mb-0">
+                        <i class="fas fa-calendar-days me-2"></i>
+                        {{ currentDate | date:'fullDate' }}
+                    </p>
+                </div>
+                <div class="current-location-btn">
+                    <button (click)="getCurrentLocation()" class="btn btn-sm btn-glass">
+                        <i class="fas fa-location-crosshairs me-2"></i>
+                        Current Location
+                    </button>
+                </div>
+            </div>
+
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="weather-icon-large text-center mb-3 mb-md-0">
+                        <i class="fas fa-cloud-sun weather-icon-main"></i>
+                        <!-- <img [src]="'http://openweathermap.org/img/wn/' + weatherData.weather[0].icon + '@4x.png'"
+                            alt="weather"> -->
+                        <p class="weather-condition">{{ weatherData.weather[0].description }}</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="temperature-display">
+                        <h1 class="temperature">{{ weatherData.main.temp | number:'1.0-0' }}°</h1>
+                        <div class="temp-range mt-3">
+                            <span class="temp-item">
+                                <i class="fas fa-arrow-up me-2"></i>{{ weatherData.main.temp_max | number:'1.0-0' }}°
+                            </span>
+                            <span class="temp-divider mx-3">|</span>
+                            <span class="temp-item">
+                                <i class="fas fa-arrow-down me-2"></i>{{ weatherData.main.temp_min | number:'1.0-0' }}°
+                            </span>
+                        </div>
+                        <p class="feels-like mt-3">
+                            Feels like {{ weatherData.main.feels_like | number:'1.0-0' }}°C
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4" *ngIf="weatherData">
+        <div class="row g-4 h-100">
+            <div class="col-6 col-lg-12">
+                <div class="humidity weather-detail-card glass-card animate-fade-in" style="animation-delay: 0.1s;">
+                    <div class="d-flex align-items-center">
+                        <div class="detail-icon bg-info-gradient me-3">
+                            <i class="fas fa-droplet"></i>
+                        </div>
+                        <div>
+                            <p class="detail-label mb-1">Humidity</p>
+                            <h4 class="detail-value mb-0">{{weatherData.main.humidity}}</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-12">
+                <div class="wind weather-detail-card glass-card animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="d-flex align-items-center">
+                        <div class="detail-icon bg-success-gradient me-3">
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <div>
+                            <p class="detail-label mb-1">Wind Speed</p>
+                            <h4 class="detail-value mb-0">{{weatherData?.wind?.speed}}m/s</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-1" *ngIf="weatherData">
+    <div class="col-md-3 col-6">
+        <div class="weather-detail-card glass-card animate-fade-in" style="animation-delay: 0.3s;">
+            <div class="d-flex align-items-center">
+                <div class="detail-icon bg-warning-gradient me-3">
+                    <i class="fas fa-gauge-high"></i>
+                </div>
+                <div>
+                    <p class="detail-label mb-1">Pressure</p>
+                    <h4 class="detail-value mb-0">{{weatherData?.main?.pressure}}</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="weather-detail-card glass-card animate-fade-in" style="animation-delay: 0.4s;">
+            <div class="d-flex align-items-center">
+                <div class="detail-icon bg-danger-gradient me-3">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <div>
+                    <p class="detail-label mb-1">UV Index</p>
+                    <h4 class="detail-value mb-0">{{weatherData.visibility/1000}}</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="weather-detail-card glass-card animate-fade-in" style="animation-delay: 0.5s;">
+            <div class="d-flex align-items-center">
+                <div class="detail-icon bg-sunrise-gradient me-3">
+                    <i class="fas fa-sunrise"></i>
+                </div>
+                <div>
+                    <p class="detail-label mb-1">Sunrise</p>
+                    <h4 class="detail-value mb-0">{{ weatherData?.sys?.sunrise ? (weatherData.sys.sunrise * 1000 | date:'shortTime') : '--:--' }}</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-6">
+        <div class="weather-detail-card glass-card animate-fade-in" style="animation-delay: 0.6s;">
+            <div class="d-flex align-items-center">
+                <div class="detail-icon bg-sunset-gradient me-3">
+                    <i class="fas fa-sunset"></i>
+                </div>
+                <div>
+                    <p class="detail-label mb-1">Sunset</p>
+                    <h4 class="detail-value mb-0">{{ weatherData?.sys?.sunset ? (weatherData.sys.sunset * 1000 | date:'shortTime') : '--:--' }}</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

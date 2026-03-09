@@ -1,0 +1,27 @@
+<div class="forecast-section mt-5" *ngIf="forecastList && forecastList.length > 0">
+  <h3 class="section-title mb-4">
+    <i class="fas fa-calendar-week me-2"></i>
+    5-Day Forecast
+  </h3>
+  
+  <div class="row g-3">
+    <div class="col-lg col-md-4 col-6" *ngFor="let day of forecastList; let i = index">
+      
+      <div class="forecast-card glass-card animate-slide-up" [style.animation-delay]="(i * 0.1) + 's'">
+        
+        <p class="forecast-day">{{ day.dt * 1000 | date:'EEE' }}</p>
+        
+        <img [src]="'http://openweathermap.org/img/wn/' + day.weather[0].icon + '.png'" 
+             class="forecast-icon" alt="weather-icon">
+        
+        <div class="forecast-temp">
+          <span class="temp-high">{{ day.main.temp_max | number:'1.0-0' }}°</span>
+          <span class="temp-low">{{ day.main.temp_min | number:'1.0-0' }}°</span>
+        </div>
+        
+        <p class="forecast-condition text-capitalize">{{ day.weather[0].description }}</p>
+        
+      </div>
+    </div>
+  </div>
+</div>
